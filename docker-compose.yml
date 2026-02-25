@@ -1,0 +1,24 @@
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto_broker
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+    networks:
+      - drone-net
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: nodered_cloud
+    ports:
+      - "1880:1880"
+    networks:
+      - drone-net
+    depends_on:
+      - mqtt-broker
+
+networks:
+  drone-net:
+    driver: bridge
